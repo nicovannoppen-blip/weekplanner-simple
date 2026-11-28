@@ -265,54 +265,81 @@ async function logout(){
 }
 
 
-async function parseToken(){
 
-    try{
+async function parseToken() {
 
-        const response=
-            await fetch("/api/token");
+    try {
 
+        const response = await fetch("/api/token", {
+            credentials: "same-origin",
+            cache: "no-store"
+        });
 
-        if(!response.ok){
+        // ==========================================
+        // OPNIEUW AANMELDEN NODIG
+        // ==========================================
 
-            token=null;
+        if (response.status === 401) {
+
+            token = null;
 
             console.log(
-                "Niet ingelogd"
+                "Google-aanmelding verlopen. Opnieuw aanmelden..."
+            );
+
+            window.location.replace("/api/auth");
+
+            return;
+        }
+
+        // ==========================================
+        // TIJDELIJKE OF ANDERE FOUT
+        // ==========================================
+
+        if (!response.ok) {
+
+            token = null;
+
+            console.error(
+                "Google-token kon niet worden opgehaald:",
+                response.status
             );
 
             return;
-
         }
 
+        // ==========================================
+        // ACCESS TOKEN ONTVANGEN
+        // ==========================================
 
-        const data=
-            await response.json();
+        const data = await response.json();
 
+        if (!data.access_token) {
 
-        token=
-            data.access_token;
+            token = null;
 
+            console.error("Geen access token ontvangen.");
 
-        console.log(
-            "Automatisch ingelogd"
-        );
+            return;
+        }
 
+        token = data.access_token;
+
+        console.log("Automatisch aangemeld bij Google.");
 
         await init();
 
-    }catch(error){
+    } catch (error) {
 
         console.error(
             "Authenticatie fout:",
             error
         );
 
-        token=null;
-
+        token = null;
     }
-
 }
+
 
 
 async function init(){
