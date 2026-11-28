@@ -12,6 +12,10 @@ let bigIcons=false
 
 function rename(name){
 
+    if(name.toLowerCase() === "rifter"){
+        return "auto";
+    }
+    
     if(
         name.toLowerCase().includes("belgie feestdagen") ||
         name.toLowerCase().includes("schoolvakanties") ||
