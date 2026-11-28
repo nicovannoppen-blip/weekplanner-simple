@@ -169,6 +169,8 @@ export default async function handler(req, res) {
             "https://www.googleapis.com/auth/calendar.readonly",
 
         access_type: "offline",
+
+        prompt: "consent",
         
         state: state
     });
