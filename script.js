@@ -2340,9 +2340,8 @@ function getTomorrowEvents(){
         if(
             (e.title||"")
             .toLowerCase()
-            .includes(
-                "druppeltjes nemen"
-            )
+            .includes("druppeltjes nemen")||
+            .includes("kippen in hok")
         ){
 
             return false;
@@ -2931,13 +2930,13 @@ function getStoryPrompt(){
 
         "Gebruik de bijgevoegde dagplanning om het volgende " +
         "hoofdstuk te maken van het bestaande verhaaltjesverhaal " +
-        "over kabouters Odin en Niel.\n\n" +
+        "over kabouters Odin en Niel die met hun ouders en hond Yoshi met de campervan genaamd Bumblebee op avontuur gaan.\n\n" +
 
         "Verwerk alle activiteiten van morgen natuurlijk " +
         "in het verhaal.\n\n" +
 
         "Maak er een warm, leuk, grappig en rustig slaapverhaal " +
-        "van van ongeveer 8 tot 10 minuten.\n\n" +
+        "van ongeveer 5 minuten.\n\n" +
 
         "Noem de afspraken niet letterlijk als agenda-items, " +
         "maar verwerk ze als gebeurtenissen in het avontuur.\n\n" +
