@@ -2288,73 +2288,61 @@ function getTomorrowDate(){
 }
 
 
-// =========================================================
-// AFSPRAKEN VAN MORGEN
-// =========================================================
+
+ // =========================================================
+ // AFSPRAKEN VAN MORGEN
+ // =========================================================
 
 function getTomorrowEvents(){
 
-    let tomorrow=
+    let tomorrow =
         getTomorrowDate();
 
-
-    let startDay=
+    let startDay =
         new Date(tomorrow);
 
-
-    let endDay=
+    let endDay =
         new Date(tomorrow);
-
 
     endDay.setDate(
         endDay.getDate()+1
     );
 
-
-    let active=
+    let active =
         activeCalendars();
-
 
     return events
     .filter(e=>{
 
         if(
-            !active.includes(
-                e.calendar
-            )
+            !active.includes(e.calendar)
         ){
-
             return false;
-
         }
-
 
         if(e.end<=startDay)
             return false;
 
-
         if(e.start>=endDay)
             return false;
 
+        // AFSPRAKEN UITSLUITEN
+        let title =
+            (e.title || "").toLowerCase();
 
         if(
-            (e.title||"")
-            .toLowerCase()
-            .includes("druppeltjes nemen")||
-            .includes("kippen in hok")
+            title.includes("druppeltjes nemen") ||
+            title.includes("kippen in hok")
         ){
-
             return false;
-
         }
-
 
         return true;
 
     })
     .map(e=>{
 
-        let start=
+        let start =
             new Date(
                 Math.max(
                     e.start,
@@ -2362,8 +2350,7 @@ function getTomorrowEvents(){
                 )
             );
 
-
-        let end=
+        let end =
             new Date(
                 Math.min(
                     e.end,
@@ -2371,24 +2358,19 @@ function getTomorrowEvents(){
                 )
             );
 
-
-        return{
-
+        return {
             ...e,
-
-            start:start,
-
-            end:end
-
+            start: start,
+            end: end
         };
 
     })
     .sort(
-        (a,b)=>
-            a.start-b.start
+        (a,b)=>a.start-b.start
     );
 
 }
+
 
 
 // =========================================================
