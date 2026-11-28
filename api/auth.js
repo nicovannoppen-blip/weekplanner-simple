@@ -117,7 +117,7 @@ export default async function handler(req, res) {
         const refreshCookie =
             "refresh_token=" +
             encodeURIComponent(refreshToken) +
-            "; HttpOnly; Path=/; SameSite=Lax;" +
+            "; HttpOnly; Max-Age=31536000; Path=/; SameSite=Lax;" +
             secure;
 
         const stateCookie =
@@ -169,11 +169,7 @@ export default async function handler(req, res) {
             "https://www.googleapis.com/auth/calendar.readonly",
 
         access_type: "offline",
-
-        // Google moet opnieuw toestemming vragen.
-        // Dit is belangrijk om een refresh token te kunnen verkrijgen.
-        prompt: "consent",
-
+        
         state: state
     });
 
