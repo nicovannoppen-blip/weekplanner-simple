@@ -43,7 +43,7 @@ const CALENDAR_ORDER=[
     "Elke",
     "Niel",
     "Odin",
-    "Rifter",
+    "auto",
     "Rita",
     "Feestdagen"
 
