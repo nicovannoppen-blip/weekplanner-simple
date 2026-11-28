@@ -157,23 +157,38 @@ export default async function handler(req, res) {
         stateCookie
     );
 
-    const params = new URLSearchParams({
 
-        client_id: clientId,
+const params = new URLSearchParams({
 
-        redirect_uri: redirectUri,
+    client_id: clientId,
 
-        response_type: "code",
+    redirect_uri: redirectUri,
 
-        scope:
-            "https://www.googleapis.com/auth/calendar.readonly",
+    response_type: "code",
 
-        access_type: "offline",
-// onderstaande tijdelijk terug als loginprobleem en daarna weg.
-       // prompt: "consent",
- // bovenstaande tijdelijk terug als loginprobleem en daarna weg.       
-        state: state
-    });
+    scope:
+        "https://www.googleapis.com/auth/calendar.readonly",
+
+    access_type: "offline",
+
+    state: state
+
+});
+
+// Alleen bij een nieuw toestel of een browser
+// zonder bestaande refresh-token-cookie toestemming vragen.
+if (!cookies.refresh_token) {
+
+    params.set("prompt", "consent");
+
+    console.log("Nieuw toestel: Google-toestemming aanvragen.");
+
+} else {
+
+    console.log("Bekend toestel: bestaande refresh-token gebruiken.");
+
+}
+
 
     const googleUrl =
         "https://accounts.google.com/o/oauth2/v2/auth?" +
