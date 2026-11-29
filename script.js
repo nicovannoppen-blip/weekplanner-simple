@@ -1303,6 +1303,7 @@ function layoutEvents(
 
                     if(
 
+                        ic==="auto"||
                         ic==="steffifamilie"||
                         ic==="IrenaGezin"||
                         ic==="kindjeshalen"||
